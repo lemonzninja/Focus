@@ -1,0 +1,10 @@
+Focus is a Tetris clone made for the Game Boy. Written in C.
+
+The build also writes .map and .noi files next to the ROM. Debugging emulators such as
+Emulicious or BGB read them to show your function and variable names.
+
+
+Build and play.
+cmake -S . -B build -G Ninja      # once: set up the build folder
+cmake --build build               # build  -> build/MyGameBoyGame.gb
+cmake --build build --target run  # build and open it in mGBA
