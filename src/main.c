@@ -51,6 +51,30 @@ void input_update(void) {
 typedef enum { STATE_TITLE, STATE_PLAY } GameState;
 GameState state;
 
+// Board
+uint8_t board[BOARD_H][BOARD_W];
+
+void board_clear(void) {
+  for (uint8_t y = 0; y < BOARD_H; y++) {
+    for (uint8_t x = 0; x < BOARD_W; x++) {
+      board[y][x] = 0;
+    }
+  }
+}
+
+void board_draw_cell(uint8_t x, int8_t y) {
+  uint8_t tile = board[y][x] ? TILE_BLOCK : TILE_EMPTY;
+  set_bkg_tile_xy(BOARD_X + x, y, tile);
+}
+
+void board_draw(void) {
+  for (uint8_t y = 0; y < BOARD_H; y++) {
+    for (uint8_t x = 0; x < BOARD_W; x++) {
+      board_draw_cell(x, y);
+    }
+  }
+}
+
 // Playfield UI
 void draw_frame(void) {
   cls();
@@ -80,20 +104,36 @@ void title_enter(void) {
 
 void title_update(void) {
   if (KEY_PRESSED(J_START)) {
-    state = STATE_PLAY;
-    draw_frame();
+    play_enter();
   }
 }
 
-// ---- Blank screen ----------------------------------------------------------
+void play_enter(void) {
+  draw_frame();
+  board_clear();
+
+  board[17][0] = 1;
+  board[17][1] = 1;
+  board[17][2] = 1;
+  board[16][1] = 1;
+
+  board_draw();
+  state = STATE_PLAY;
+}
+
 void play_update(void) {
+  if (KEY_PRESSED(J_A)) {
+    board_clear();
+    board_draw();
+  }
+
   if (KEY_PRESSED(J_SELECT)) {
     title_enter();
   }
 }
 
-// ---- Main ------------------------------------------------------------------
-void main(void) {
+// Main
+int main(void) {
   DISPLAY_OFF;
   SHOW_BKG;
   set_bkg_data(TILE_WALL, 2, game_tiles);

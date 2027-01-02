@@ -1,13 +1,4 @@
-# ============================================================================
-#  Game Boy project template (GBDK-2020 + CMake)
-#
-#  Build:   cmake -S . -B build -G Ninja
-#           cmake --build build              -> build/<project>.gb
-#  Play:    cmake --build build --target run (opens the ROM in mGBA)
-#
-#  To start a new game: copy this folder, change the project() name and
-#  GAME_TITLE below, and put your .c/.h files in src/.
-# ============================================================================
+
 cmake_minimum_required(VERSION 3.20)
 
 # LANGUAGES NONE: GBDK's lcc is not a normal C compiler, so CMake's own
